@@ -1,5 +1,5 @@
 import { render } from 'ejs'
-import { formatCommand, sortObject } from './utils.js'
+import { formatCommand, sortObject, usesUltraciteBiome } from './utils.js'
 import { getPackageManagerExecuteCommand } from './package-manager.js'
 import type { Options } from './types.js'
 
@@ -192,6 +192,10 @@ export function createPackageJSON(options: Options) {
   packageJSON.devDependencies = sortObject(
     (packageJSON.devDependencies ?? {}) as Record<string, string>,
   )
+
+  if (usesUltraciteBiome(options.addOnOptions)) {
+    packageJSON.scripts = sortObject(packageJSON.scripts ?? {})
+  }
 
   return packageJSON
 }
